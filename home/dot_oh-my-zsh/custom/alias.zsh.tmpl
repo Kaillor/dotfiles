@@ -55,7 +55,7 @@ _e_release() {
   fi
   e -data "${HOME}/dev/${release}/workspaces/core" "${args[@]}"
 }
-alias em='_e_release master'
+alias em='_e_release main'
 alias e14='_e_release 14.0'
 alias e12='_e_release 12.0'
 alias e10='_e_release 10.0'
@@ -102,7 +102,7 @@ _mvn_release() {
   fi
   JAVA_HOME="/usr/lib/jvm/temurin-${java_version}-jdk-amd64" mvn --settings "${HOME}/.m2-${release}/settings.xml" "${args[@]}"
 }
-alias mvnm='_mvn_release 25 master'
+alias mvnm='_mvn_release 25 main'
 alias mvn14='_mvn_release 25 14.0'
 alias mvn12='_mvn_release 21 12.0'
 alias mvn10='_mvn_release 17 10.0'
