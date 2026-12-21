@@ -55,35 +55,32 @@ _e_release() {
   fi
   e -data "${HOME}/dev/${release}/workspaces/core" "${args[@]}"
 }
-alias em='_e_release main'
-alias e14='_e_release 14.0'
-alias e12='_e_release 12.0'
-alias e10='_e_release 10.0'
-alias e8='_e_release 8.0'
+{{- range .axonIvyReleaseTrains }}
+alias e{{ .suffix }}='_e_release {{ .release }}'
+{{- end }}
 
 # git
-alias gsw14='gsw release/14.0'
-alias gsw12='gsw release/12.0'
-alias gsw10='gsw release/10.0'
-alias gsw8='gsw release/8.0'
-
-alias grb14='grb release/14.0'
-alias grb12='grb release/12.0'
-alias grb10='grb release/10.0'
-alias grb8='grb release/8.0'
+{{- range .axonIvyReleaseTrains }}
+{{- if index . "branch" }}
+alias gsw{{ .suffix }}='gsw {{ .branch }}'
+{{- end }}
+{{- end }}
+{{ range .axonIvyReleaseTrains }}
+{{- if index . "branch" }}
+alias grb{{ .suffix }}='grb {{ .branch }}'
+{{- end }}
+{{- end }}
 
 alias gstale='gpod "$(git_current_branch)" && gbm "stale/$(git_current_branch)" && gpsup'
 alias gunstale='gpod "$(git_current_branch)" && gbm "${$(git_current_branch)#stale/}" && gpsup'
 
 # github
-alias ghpr14='ghpr -B release/14.0'
-alias ghpr14d='ghprd -B release/14.0'
-alias ghpr12='ghpr -B release/12.0'
-alias ghpr12d='ghprd -B release/12.0'
-alias ghpr10='ghpr -B release/10.0'
-alias ghpr10d='ghprd -B release/10.0'
-alias ghpr8='ghpr -B release/8.0'
-alias ghpr8d='ghprd -B release/8.0'
+{{- range .axonIvyReleaseTrains }}
+{{- if index . "branch" }}
+alias ghpr{{ .suffix }}='ghpr -B {{ .branch }}'
+alias ghpr{{ .suffix }}d='ghprd -B {{ .branch }}'
+{{- end }}
+{{- end }}
 
 alias ghas='gh auth switch'
 
@@ -102,11 +99,9 @@ _mvn_release() {
   fi
   JAVA_HOME="/usr/lib/jvm/temurin-${java_version}-jdk-amd64" mvn --settings "${HOME}/.m2-${release}/settings.xml" "${args[@]}"
 }
-alias mvnm='_mvn_release 25 main'
-alias mvn14='_mvn_release 25 14.0'
-alias mvn12='_mvn_release 21 12.0'
-alias mvn10='_mvn_release 17 10.0'
-alias mvn8='_mvn_release 11 8.0'
+{{- range .axonIvyReleaseTrains }}
+alias mvn{{ .suffix }}='_mvn_release {{ .java }} {{ .release }}'
+{{- end }}
 
 # maintenance
 alias clean-dev-engine='rm -rf workspace/ch.ivyteam.ivy.jsf.primefaces/target \

@@ -1,0 +1,6 @@
+axonIvyReleaseTrains:
+  - { release: "main", suffix: "m", java: 25 }
+  - { release: "14.0", suffix: "14", java: 25, branch: "release/14.0" }
+  - { release: "12.0", suffix: "12", java: 21, branch: "release/12.0" }
+  - { release: "10.0", suffix: "10", java: 17, branch: "release/10.0" }
+  - { release: "8.0", suffix: "8", java: 11, branch: "release/8.0" }
