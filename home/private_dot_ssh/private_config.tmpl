@@ -1,0 +1,28 @@
+{{- if eq .profile "axon-ivy" -}}
+
+# AXON IVY
+
+Host github.com
+  HostName github.com
+  IdentityFile ~/.ssh/id_ecdsa_axon-ivy
+  IdentitiesOnly yes
+
+Host build*.ivyteam.io
+  IdentityFile ~/.ssh/id_ecdsa_axon-ivy
+  User ubuntu
+
+Host github-personal
+  HostName github.com
+  IdentityFile ~/.ssh/id_ecdsa_personal
+  IdentitiesOnly yes
+
+{{- else if eq .profile "personal" -}}
+
+# PERSONAL
+
+Host github.com
+  HostName github.com
+  IdentityFile ~/.ssh/id_ecdsa_personal
+  IdentitiesOnly yes
+
+{{- end }}

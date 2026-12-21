@@ -21,10 +21,11 @@
 	path = .gitconfig_personal
 [includeIf "gitdir:~/.local/share/chezmoi/"]
 	path = .gitconfig_personal
-{{ else if eq .profile "personal" }}
+
+{{- else if eq .profile "personal" }}
 
 # PERSONAL
 
-{{ includeTemplate "gitconfig_personal.tmpl" . -}}
+{{ includeTemplate "gitconfig_personal.tmpl" . | trimSuffix "\n" }}
 
-{{- end -}}
+{{- end }}
